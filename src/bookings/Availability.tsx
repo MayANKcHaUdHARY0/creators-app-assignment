@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -579,6 +579,32 @@ export default function Availability() {
   const inUse = (t: number, e: Editing, field: 'start' | 'end') =>
     otherBlocks(e).some((b: Block) => (field === 'start' ? t >= b.start && t < b.end : t > b.start && t <= b.end))
 
+  const renderEditor = (editing: Editing) => (
+    <div className="tedit">
+      <TimeSelect
+        label="Start time"
+        value={editing.start}
+        active
+        disabled={(t) => inUse(t, editing, 'start')}
+        onChange={(v) => setEditing({ ...editing, start: v, end: editing.end <= v ? Math.min(v + 60, 23 * 60) : editing.end })}
+      />
+      <span className="tedit-dash">–</span>
+      <TimeSelect
+        label="End time"
+        value={editing.end}
+        disabled={(t) => t <= editing.start || inUse(t, editing, 'end')}
+        onChange={(v) => setEditing({ ...editing, end: v })}
+      />
+      <button type="button" className="tedit-ok" onClick={commitEdit} disabled={!!editErr} aria-label="Save hours">
+        <Check size={14} weight="bold" />
+      </button>
+      <button type="button" className="tedit-no" onClick={() => setEditing(null)} aria-label="Cancel">
+        <X size={11} />
+      </button>
+      {editErr && <p className="tedit-err">{editErr}</p>}
+    </div>
+  )
+
   const rulesAreRecommended = JSON.stringify(cur.rules) === JSON.stringify(RECOMMENDED_RULES)
   const link = `creator.link/${state.profile.username || 'aisha'}`
 
@@ -676,7 +702,9 @@ export default function Availability() {
                       {!d.on && <span className="day-unavail">Unavailable</span>}
                       {d.on &&
                         d.blocks.map((b, bi) =>
-                          editing && editing.day === di && editing.index === bi ? null : (
+                          editing && editing.day === di && editing.index === bi ? (
+                            <Fragment key={bi}>{renderEditor(editing)}</Fragment>
+                          ) : (
                             <span className="tblock" key={bi}>
                               <button type="button" className="tblock-main" onClick={() => startEdit(di, bi)} aria-label={`Edit ${fmtRange(b.start, b.end)}`}>
                                 {fmtRange(b.start, b.end)}
@@ -687,31 +715,7 @@ export default function Availability() {
                             </span>
                           ),
                         )}
-                      {editing && editing.day === di && (
-                        <div className="tedit">
-                          <TimeSelect
-                            label="Start time"
-                            value={editing.start}
-                            active
-                            disabled={(t) => inUse(t, editing, 'start')}
-                            onChange={(v) => setEditing({ ...editing, start: v, end: editing.end <= v ? Math.min(v + 60, 23 * 60) : editing.end })}
-                          />
-                          <span className="tedit-dash">–</span>
-                          <TimeSelect
-                            label="End time"
-                            value={editing.end}
-                            disabled={(t) => t <= editing.start || inUse(t, editing, 'end')}
-                            onChange={(v) => setEditing({ ...editing, end: v })}
-                          />
-                          <button type="button" className="tedit-ok" onClick={commitEdit} disabled={!!editErr} aria-label="Save hours">
-                            <Check size={14} weight="bold" />
-                          </button>
-                          <button type="button" className="tedit-no" onClick={() => setEditing(null)} aria-label="Cancel">
-                            <X size={11} />
-                          </button>
-                          {editErr && <p className="tedit-err">{editErr}</p>}
-                        </div>
-                      )}
+                      {editing && editing.day === di && editing.index === -1 && renderEditor(editing)}
                       {d.on && !(editing && editing.day === di) && (
                         <button type="button" className="tadd" onClick={() => startAdd(di)} aria-label={`Add hours to ${d.label}`}>
                           <Plus size={14} />

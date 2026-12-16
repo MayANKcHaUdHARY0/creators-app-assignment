@@ -1869,9 +1869,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  width: 92px;
+  min-width: 92px;
   justify-content: space-between;
   padding: 7px 10px;
+  white-space: nowrap;
   border-radius: 8px;
   background: #fff;
   border: 1px solid #e6e3de;
