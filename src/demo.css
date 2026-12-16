@@ -1,0 +1,125 @@
+.demo-tab {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  z-index: 100;
+  /* vertical label that reads bottom-to-top, flush against the left edge */
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 6px;
+  border-radius: 8px 0 0 8px;
+  background: #592eff;
+  color: #fff;
+  font: 600 12px/16px var(--font-geist);
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(89, 46, 255, 0.3);
+  opacity: 0.9;
+}
+.demo-tab svg {
+  transform: rotate(90deg);
+}
+.demo-tab:hover {
+  opacity: 1;
+}
+.demo-panel {
+  position: fixed;
+  left: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  width: 300px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #e2e0e6;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  font-family: var(--font-geist);
+  color: #353241;
+  animation: pop-in 0.15s ease-out;
+}
+.demo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #18171d;
+}
+.demo-note,
+.demo-hint {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 15px;
+  color: #8a8a96;
+}
+.demo-label {
+  margin: 14px 0 6px;
+  font: 600 11px/14px var(--font-geist);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #5f5f69;
+}
+.demo-creds {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.demo-creds dt {
+  color: #8a8a96;
+}
+.demo-creds dd {
+  margin: 0;
+  font-weight: 600;
+  color: #18171d;
+  user-select: all;
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.demo-row button,
+.demo-seg button {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #e2e0e6;
+  font: 500 12px/16px var(--font-geist);
+  color: #18171d;
+  background: #fff;
+}
+.demo-row button:hover,
+.demo-seg button:hover {
+  background: #f5f6f9;
+}
+.demo-seg {
+  display: flex;
+  gap: 4px;
+}
+.demo-seg button {
+  flex: 1;
+}
+.demo-seg button.is-on {
+  background: #18171d;
+  border-color: #18171d;
+  color: #fff;
+}
+.demo-reset {
+  margin-top: 14px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  font: 600 12px/16px var(--font-geist);
+  color: #d94848;
+  border: 1px solid #f1caca;
+}
+.demo-reset:hover {
+  background: #fdf3f3;
+}
